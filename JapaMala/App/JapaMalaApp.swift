@@ -36,7 +36,8 @@ struct JapaMalaApp: App {
             }
             .modelContainer(
                 for: [
-                    JapaSession.self
+                    JapaSession.self,
+                    Mantra.self
                 ]
             )
         }

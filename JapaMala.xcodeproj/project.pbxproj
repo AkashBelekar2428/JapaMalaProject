@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		389E423630B16D8200EAEDDC /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 389E423530B16D8200EAEDDC /* Lottie */; };
+		383F480830B951C000001754 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 383F480730B951C000001754 /* Lottie */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,9 +44,22 @@
 		3840C93630B07F51000F13DB /* JapaMalaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JapaMalaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		383F481930B9AE9800001754 /* Exceptions for "JapaMala" folder in "JapaMala" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 3840C91E30B07F50000F13DB /* JapaMala */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		080E9C495C428653A055333F /* JapaMala */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				383F481930B9AE9800001754 /* Exceptions for "JapaMala" folder in "JapaMala" target */,
+			);
 			path = JapaMala;
 			sourceTree = "<group>";
 		};
@@ -66,7 +79,7 @@
 		57FD8F13165FBFBADE6AAE43 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				389E423630B16D8200EAEDDC /* Lottie in Frameworks */,
+				383F480830B951C000001754 /* Lottie in Frameworks */,
 			);
 		};
 		C93F0D524E5351226856C233 /* Frameworks */ = {
@@ -121,7 +134,7 @@
 			);
 			name = JapaMala;
 			packageProductDependencies = (
-				389E423530B16D8200EAEDDC /* Lottie */,
+				383F480730B951C000001754 /* Lottie */,
 			);
 			productName = JapaMala;
 			productReference = 3840C91F30B07F50000F13DB /* JapaMala.app */;
@@ -197,7 +210,7 @@
 			mainGroup = 597E0A6F718528150B668C94;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				389E423430B16D8200EAEDDC /* XCRemoteSwiftPackageReference "lottie-ios" */,
+				383F480630B951C000001754 /* XCRemoteSwiftPackageReference "lottie-ios" */,
 			);
 			preferredProjectObjectVersion = 110;
 			productRefGroup = 0147A9268DE9633DB9E67287 /* Products */;
@@ -271,6 +284,7 @@
 				DEVELOPMENT_TEAM = CSPZB927X3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = JapaMala/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = JapaMala;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -485,6 +499,7 @@
 				DEVELOPMENT_TEAM = CSPZB927X3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = JapaMala/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = JapaMala;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -566,7 +581,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		389E423430B16D8200EAEDDC /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+		383F480630B951C000001754 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/airbnb/lottie-ios";
 			requirement = {
@@ -577,9 +592,9 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		389E423530B16D8200EAEDDC /* Lottie */ = {
+		383F480730B951C000001754 /* Lottie */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 389E423430B16D8200EAEDDC /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			package = 383F480630B951C000001754 /* XCRemoteSwiftPackageReference "lottie-ios" */;
 			productName = Lottie;
 		};
 /* End XCSwiftPackageProductDependency section */

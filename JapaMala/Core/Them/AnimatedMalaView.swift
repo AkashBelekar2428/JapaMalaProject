@@ -114,7 +114,7 @@ struct AnimatedMalaView: View {
                     )
                     .offset(y: radius + 16)
             }
-            .frame(width: 140, height: 145)
+            .frame(width: 120, height: 125)
         }
     }
 
@@ -143,7 +143,7 @@ struct AnimatedMalaView: View {
                 .frame(width: 21, height: 21)
                 .offset(y: radius + 16)
         }
-        .frame(width: 140, height: 145)
+        .frame(width: 120, height: 125)
     }
 }
 

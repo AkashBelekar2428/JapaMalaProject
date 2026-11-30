@@ -30,21 +30,20 @@ struct ChantView: View {
     private let chantOptions = [11, 21, 54, 108]
 
     private let mantraOptions = [
-        "Om Namah Shivaya",
-        "Om Namo Bhagavate Vasudevaya",
-        "Om Namo Narayanaya",
-        "Om Gan Ganapataye Namah",
+        "ॐ नमः शिवाय",
+        "ॐ हनुमते नमः",
+        "ॐ गं गणपतये नमः",
+        "ॐ नमो भगवते वासुदेवाय",
+        "ॐ श्रीं महालक्ष्म्यै नमः",
+        "ॐ शं शनैश्चराय नमः",
+        "ॐ सूर्याय नमः"
     ]
 
     // MARK: - User Selection
 
     @State private var selectedTarget = 11
 
-    @State private var selectedMantra = "Om Namah Shivaya"
-
-    @State private var customMantra = ""
-
-    @State private var showCustomMantraSheet = false
+    @State private var selectedMantra = "ॐ नमः शिवाय"
 
     @State private var completedRounds = 0
     
@@ -214,68 +213,6 @@ struct ChantView: View {
             Text("Your current chant count is \(count) of \(totalChants).")
         }
         
-        .sheet(isPresented: $showCustomMantraSheet) {
-
-            NavigationStack {
-
-                VStack(spacing: 20) {
-
-                    Text("Create your own mantra")
-                        .font(.system(size: 21, weight: .semibold))
-                        .foregroundStyle(AppColors.primaryText)
-
-                    TextField(
-                        "Enter your mantra",
-                        text: $customMantra
-                    )
-                    .font(.system(size: 17))
-                    .padding()
-                    .background(
-                        AppColors.cardBackground,
-                        in: RoundedRectangle(cornerRadius: 14)
-                    )
-
-                    Button {
-
-                        let newMantra = customMantra
-                            .trimmingCharacters(in: .whitespacesAndNewlines)
-
-                        if !newMantra.isEmpty {
-                            selectMantra(newMantra)
-                            showCustomMantraSheet = false
-                        }
-
-                    } label: {
-
-                        Text("Save Mantra")
-                            .font(.system(size: 17, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(
-                                AppColors.primary,
-                                in: RoundedRectangle(cornerRadius: 16)
-                            )
-                    }
-                    .buttonStyle(.plain)
-
-                    Spacer()
-                }
-                .padding(24)
-                .background(AppColors.background)
-                .navigationTitle("My Mantra")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancel") {
-                            showCustomMantraSheet = false
-                        }
-                        .foregroundStyle(AppColors.primary)
-                    }
-                }
-            }
-            .presentationDetents([.medium])
-        }
         .onAppear {
             applyIncomingMantra()
         }
@@ -286,18 +223,23 @@ struct ChantView: View {
     }
     // MARK: - Receive Daily Mantra
 
+
     private func applyIncomingMantra() {
 
         guard let mantra = incomingMantra,
-              !mantra.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+              !mantra.trimmingCharacters(
+                in: .whitespacesAndNewlines
+              ).isEmpty
         else {
             return
         }
 
-        selectMantra(mantra)
+        selectedMantra = mantra
 
-        // Clear after receiving so the same mantra
-        // can be selected again on another button tap.
+        // Start a fresh chanting session.
+        count = 0
+        completedRounds = 0
+
         incomingMantra = nil
     }
     
@@ -379,14 +321,10 @@ struct ChantView: View {
 
     // MARK: - Mantra Section
 
-        private var mantraSection: some View {
-
+    private var mantraSection: some View {
         VStack(spacing: 9) {
-
             Menu {
-
                 ForEach(mantraOptions, id: \.self) { mantra in
-
                     Button {
                         selectMantra(mantra)
                     } label: {
@@ -396,22 +334,9 @@ struct ChantView: View {
                             Text(mantra)
                         }
                     }
-                    
                 }
-
-                Divider()
-
-                Button {
-                    customMantra = ""
-                    showCustomMantraSheet = true
-                } label: {
-                    Label("Custom Mantra", systemImage: "plus")
-                }
-
             } label: {
-
                 HStack(spacing: 7) {
-
                     Text(selectedMantra)
                         .font(.system(
                             size: 27,
@@ -426,7 +351,6 @@ struct ChantView: View {
                 }
                 .foregroundStyle(AppColors.primaryText)
             }
-
         }
     }
 

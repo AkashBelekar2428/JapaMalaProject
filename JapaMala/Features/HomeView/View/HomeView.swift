@@ -28,7 +28,7 @@ struct HomeView: View {
 
             ScrollView(showsIndicators: false) {
 
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 8) {
 
                     // MARK: Header
 
@@ -48,6 +48,7 @@ struct HomeView: View {
 
                         onBeginPractice()
                     }
+                    .padding(.top, 4)
 
                     // MARK: Reminder
 
@@ -69,7 +70,7 @@ struct HomeView: View {
         HStack {
 
             Text("mala")
-                .font(.system(size: 28, weight: .regular, design: .serif))
+                .font(AppFont.lora(30, weight: .regular))
                 .foregroundStyle(AppColors.primary)
 
             Spacer()
