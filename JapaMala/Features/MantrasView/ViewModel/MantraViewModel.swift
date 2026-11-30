@@ -6,166 +6,166 @@
 //
 
 //MARK: This is the most important file. It controls adding, selecting, saving and deleting mantras.
+
 import Foundation
 import SwiftUI
+import SwiftData
 import Combine
 
 @MainActor
 final class MantraViewModel: ObservableObject {
 
     @Published var mantras: [Mantra] = []
-    @Published var selectedMantraID: UUID?
 
     private let storageKey = "savedMantras"
-    private let selectedKey = "selectedMantraID"
+    private let migrationKey = "customMantrasMigrated"
 
-    init() {
-        loadMantras()
+    // MARK: - Legacy model for migration
+
+    private struct LegacyMantra: Codable {
+        let id: UUID
+        let title: String
+        let subtitle: String
+        let isSaved: Bool
+        let isCustom: Bool
     }
 
-    // MARK: - Default Mantras
+    // MARK: - Load Mantras
 
-    private func defaultMantras() -> [Mantra] {
-        [
-            Mantra(
-                title: "Om Namah Shivaya",
-                subtitle: "A bow to the inner self."
-            ),
-            Mantra(
-                title: "Om Shanti Shanti Shanti",
-                subtitle: "An invitation to peace."
-            ),
-            Mantra(
-                title: "Om Gan Ganapataye Namah",
-                subtitle: "For a new beginning."
-            ),
-            Mantra(
-                title: "Om Mani Padme Hum",
-                subtitle: "A reminder of compassion."
-            ),
-            Mantra(
-                title: "So Hum",
-                subtitle: "I am that."
-            )
-        ]
-    }
+    func loadMantras(context: ModelContext) {
 
-    // MARK: - Load Data
+        migrateOldMantrasIfNeeded(context: context)
 
-    private func loadMantras() {
+        let descriptor = FetchDescriptor<Mantra>(
+            sortBy: [
+                SortDescriptor(\.createdAt, order: .reverse)
+            ]
+        )
 
-        if let data = UserDefaults.standard.data(forKey: storageKey),
-           let savedMantras = try? JSONDecoder().decode(
-               [Mantra].self,
-               from: data
-           ) {
-
-            mantras = savedMantras
-
-        } else {
-
-            mantras = defaultMantras()
-            saveMantras()
+        do {
+            mantras = try context.fetch(descriptor)
+        } catch {
+            print("Failed to load mantras: \(error)")
         }
-
-        if let selectedID = UserDefaults.standard.string(
-            forKey: selectedKey
-        ),
-        let uuid = UUID(uuidString: selectedID),
-        mantras.contains(where: { $0.id == uuid }) {
-
-            selectedMantraID = uuid
-
-        } else {
-
-            selectedMantraID = mantras.first?.id
-        }
-    }
-
-    // MARK: - Save Data
-
-    private func saveMantras() {
-
-        guard let data = try? JSONEncoder().encode(mantras) else {
-            return
-        }
-
-        UserDefaults.standard.set(data, forKey: storageKey)
     }
 
     // MARK: - Add Custom Mantra
 
-    func addMantra(title: String, subtitle: String) {
+    func addMantra(
+        title: String,
+        subtitle: String,
+        context: ModelContext
+    ) {
+
+        let cleanTitle = title.trimmingCharacters(
+            in: .whitespacesAndNewlines
+        )
+
+        let cleanSubtitle = subtitle.trimmingCharacters(
+            in: .whitespacesAndNewlines
+        )
+
+        guard !cleanTitle.isEmpty else { return }
 
         let newMantra = Mantra(
-            title: title.trimmingCharacters(in: .whitespacesAndNewlines),
-            subtitle: subtitle.trimmingCharacters(in: .whitespacesAndNewlines),
-            isCustom: true
+            title: cleanTitle,
+            subtitle: cleanSubtitle.isEmpty
+                ? "Your personal mantra."
+                : cleanSubtitle
         )
 
-        guard !newMantra.title.isEmpty else { return }
+        context.insert(newMantra)
 
-        mantras.append(newMantra)
-
-        saveMantras()
-    }
-    
-    // MARK: - Select Mantra
-
-    func selectMantra(_ mantra: Mantra) {
-
-        selectedMantraID = mantra.id
-
-        UserDefaults.standard.set(
-            mantra.id.uuidString,
-            forKey: selectedKey
-        )
-    }
-
-    // MARK: - Save / Unsave Mantra
-
-    func toggleSaved(_ mantra: Mantra) {
-
-        guard let index = mantras.firstIndex(
-            where: { $0.id == mantra.id }
-        ) else { return }
-
-        mantras[index].isSaved.toggle()
-
-        saveMantras()
+        save(context: context)
+        loadMantras(context: context)
     }
 
     // MARK: - Delete Custom Mantra
 
-    func deleteMantra(_ mantra: Mantra) {
+    func deleteMantra(
+        _ mantra: MantraItem,
+        context: ModelContext
+    ) {
 
         guard mantra.isCustom else { return }
 
-        mantras.removeAll { $0.id == mantra.id }
+        guard let existingMantra = mantras.first(
+            where: { $0.id == mantra.id }
+        ) else { return }
 
-        if selectedMantraID == mantra.id {
-            selectedMantraID = mantras.first?.id
+        context.delete(existingMantra)
 
-            UserDefaults.standard.set(
-                selectedMantraID?.uuidString,
-                forKey: selectedKey
-            )
+        save(context: context)
+        loadMantras(context: context)
+    }
+
+    // MARK: - Save Context
+
+    private func save(context: ModelContext) {
+
+        do {
+            try context.save()
+        } catch {
+            print("Failed to save mantra: \(error)")
+        }
+    }
+
+    // MARK: - Migrate Existing UserDefaults Mantras
+
+    private func migrateOldMantrasIfNeeded(
+        context: ModelContext
+    ) {
+
+        let defaults = UserDefaults.standard
+
+        guard !defaults.bool(forKey: migrationKey) else {
+            return
         }
 
-        saveMantras()
+        defer {
+            // Mark migration only after successful completion.
+        }
+
+        guard let data = defaults.data(forKey: storageKey) else {
+            defaults.set(true, forKey: migrationKey)
+            return
+        }
+
+        do {
+            let oldMantras = try JSONDecoder().decode(
+                [LegacyMantra].self,
+                from: data
+            )
+
+            for oldMantra in oldMantras where oldMantra.isCustom {
+
+                let alreadyExists = mantras.contains {
+                    $0.id == oldMantra.id
+                }
+
+                guard !alreadyExists else { continue }
+
+                let migratedMantra = Mantra(
+                    id: oldMantra.id,
+                    title: oldMantra.title,
+                    subtitle: oldMantra.subtitle
+                )
+
+                context.insert(migratedMantra)
+            }
+
+            try context.save()
+
+            defaults.set(true, forKey: migrationKey)
+
+        } catch {
+            print("Mantra migration failed: \(error)")
+        }
     }
 
-    // MARK: - Filter Mantras
+    // MARK: - My Mantras
 
-    var savedMantras: [Mantra] {
-        mantras.filter { $0.isSaved }
-    }
-
-    var myMantras: [Mantra] {
-        mantras.filter { $0.isCustom }
-    }
-
-    var allMantras: [Mantra] {
-        mantras.filter { !$0.isCustom }
+    var myMantras: [MantraItem] {
+        mantras.map { MantraItem(mantra: $0) }
     }
 }

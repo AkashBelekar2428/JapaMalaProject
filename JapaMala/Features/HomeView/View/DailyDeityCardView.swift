@@ -17,7 +17,7 @@ struct DailyDeityCard: View {
 
             let deity = DailyDeity.forDate(context.date)
 
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: 16) {
 
                 // MARK: Header
 
@@ -37,18 +37,37 @@ struct DailyDeityCard: View {
 
                 // MARK: Daily Label
 
-                VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .center) {
 
-                    Text("TODAY'S DIVINE MANTRA")
-                        .font(.system(size: 13, weight: .semibold))
-                        .tracking(1.2)
-                        .foregroundStyle(AppColors.accent)
+                    // Today's Mantra and Day
+                    VStack(alignment: .leading, spacing: 6) {
 
-                    Text("\(deity.traditionalDayName) · \(deity.dayName)")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(AppColors.secondaryText)
+                        Text("TODAY'S DIVINE MANTRA")
+                            .font(.system(size: 13, weight: .semibold))
+                            .tracking(1.2)
+                            .foregroundStyle(AppColors.accent)
+
+                        Text(deity.dayName)
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundStyle(AppColors.secondaryText)
+                    }
+
+                    Spacer()
+
+                    // Today's Date
+                    VStack(alignment: .trailing, spacing: 5) {
+
+                        Text(context.date.formatted(
+                            .dateTime.day()
+                                .month(.wide)
+                                .year()
+                        ))
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(AppColors.primaryText)
+
+                    }
                 }
-
+                .frame(maxWidth: .infinity)
                 // MARK: Deity Information
 
                 HStack(alignment: .center, spacing: 16) {

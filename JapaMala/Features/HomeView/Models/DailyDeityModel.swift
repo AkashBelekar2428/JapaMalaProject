@@ -58,17 +58,6 @@ enum DailyDeity: Int, CaseIterable, Identifiable {
         }
     }
 
-    var traditionalDayName: String {
-        switch self {
-        case .monday: return "Somvar"
-        case .tuesday: return "Mangalvar"
-        case .wednesday: return "Budhvar"
-        case .thursday: return "Guruvar"
-        case .friday: return "Shukravar"
-        case .saturday: return "Shanivar"
-        case .sunday: return "Ravivar"
-        }
-    }
 
     // MARK: - Mantra
 

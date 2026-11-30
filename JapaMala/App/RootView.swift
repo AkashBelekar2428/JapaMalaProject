@@ -17,11 +17,10 @@ struct RootView: View {
 
     @State private var selectedTab: AppTab = .home
     @State private var showSettings = false
-    
-    @State private var dailyMantraToChant: String? = nil
-    
-   // @Binding var dailyMantraToChant: String?
-    
+
+    // Shared mantra selection between screens.
+    @State private var mantraToChant: String?
+
     var body: some View {
 
         ZStack {
@@ -34,54 +33,57 @@ struct RootView: View {
                 switch selectedTab {
 
                 case .home:
+
                     HomeView(
                         onBeginPractice: {
-                            selectedTab = .chant
+                            navigateToTab(.chant)
                         },
                         onSettingsTap: {
-                            // Settings navigation
+                            showSettings = true
                         },
-                        dailyMantraToChant: $dailyMantraToChant
+                        dailyMantraToChant: $mantraToChant
                     )
-                    .sheet(isPresented: $showSettings) {
-                        SettingsView()
-                    }
 
                 case .chant:
+
                     ChantView(
-                        incomingMantra: $dailyMantraToChant
+                        incomingMantra: $mantraToChant
                     )
 
                 case .mantras:
-                    MantraView()
+
+                    MantraView { mantra in
+
+                        mantraToChant = mantra
+                        navigateToTab(.chant)
+                    }
 
                 case .history:
+
                     HistoryView()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-
-        // Custom Liquid Glass Tab Bar
         .safeAreaInset(edge: .bottom, spacing: 0) {
+
             CustomTabBar(selectedTab: $selectedTab)
         }
-
+        .sheet(isPresented: $showSettings) {
+            SettingsView()
+        }
         .preferredColorScheme(.light)
     }
-
-    // MARK: - Navigation
 
     private func navigateToTab(_ tab: AppTab) {
 
         withAnimation(
-            .spring(response: 0.45, dampingFraction: 0.78)
+            .spring(
+                response: 0.45,
+                dampingFraction: 0.78
+            )
         ) {
             selectedTab = tab
         }
     }
-}
-
-#Preview {
-    RootView()
 }

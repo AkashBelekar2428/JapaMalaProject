@@ -4,16 +4,13 @@
 //
 //  Created by Akash Belekar on 24/11/26.
 //
-
-
 import SwiftUI
 
 struct MantraRowView: View {
 
-    let mantra: Mantra
+    let mantra: MantraItem
     let isSelected: Bool
     let onSelect: () -> Void
-    let onSave: () -> Void
     let onDelete: () -> Void
 
     var body: some View {
@@ -25,8 +22,13 @@ struct MantraRowView: View {
                 VStack(alignment: .leading, spacing: 10) {
 
                     Text(mantra.title)
-                        .font(.system(size: 25, weight: .regular,
-                                      design: .serif))
+                        .font(
+                            .system(
+                                size: 25,
+                                weight: .regular,
+                                design: .serif
+                            )
+                        )
                         .foregroundStyle(AppColors.primaryText)
                         .multilineTextAlignment(.leading)
 
@@ -75,33 +77,19 @@ struct MantraRowView: View {
                         lineWidth: isSelected ? 1.5 : 1
                     )
             }
-            .overlay {
-                RoundedRectangle(cornerRadius: 30)
-                    .stroke(
-                        isSelected
-                        ? AppColors.primary
-                        : AppColors.border,
-                        lineWidth: isSelected ? 1.5 : 1
-                    )
-            }
         }
         .buttonStyle(.plain)
         .contextMenu {
 
-            Button {
-                onSave()
-            } label: {
-                Label(
-                    mantra.isSaved ? "Remove from Saved" : "Save Mantra",
-                    systemImage: mantra.isSaved ? "bookmark.slash" : "bookmark"
-                )
-            }
-
             if mantra.isCustom {
+
                 Button(role: .destructive) {
                     onDelete()
                 } label: {
-                    Label("Delete Mantra", systemImage: "trash")
+                    Label(
+                        "Delete Mantra",
+                        systemImage: "trash"
+                    )
                 }
             }
         }

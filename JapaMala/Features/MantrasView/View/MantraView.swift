@@ -5,55 +5,91 @@
 //  Created by Akash Belekar on 24/11/26.
 //
 
-
 import SwiftUI
-
-enum MantraFilter {
-    case all
-    case saved
-    case mine
-}
+import SwiftData
 
 struct MantraView: View {
 
+    // MARK: - Properties
+
+    let onBeginChant: (String) -> Void
+
+    @Environment(\.modelContext) private var modelContext
+
     @StateObject private var viewModel = MantraViewModel()
 
-    @State private var selectedFilter: MantraFilter = .all
     @State private var showAddMantra = false
-    
     @State private var searchText = ""
-    
-    @Namespace private var segmentAnimation
+    @State private var selectedMantraID: UUID?
 
-    private var displayedMantras: [Mantra] {
+    // MARK: - Daily Mantras
 
-        let filteredMantras: [Mantra]
+    private let dailyMantras: [MantraItem] = [
 
-        switch selectedFilter {
+        MantraItem(
+            title: "ॐ नमः शिवाय",
+            subtitle: "A bow to Lord Shiva."
+        ),
 
-        case .all:
-            filteredMantras = viewModel.allMantras
+        MantraItem(
+            title: "ॐ हनुमते नमः",
+            subtitle: "A prayer to Lord Hanuman."
+        ),
 
-        case .saved:
-            filteredMantras = viewModel.savedMantras
+        MantraItem(
+            title: "ॐ गं गणपतये नमः",
+            subtitle: "For wisdom and new beginnings."
+        ),
 
-        case .mine:
-            filteredMantras = viewModel.myMantras
-        }
+        MantraItem(
+            title: "ॐ नमो भगवते वासुदेवाय",
+            subtitle: "A prayer to Lord Vishnu."
+        ),
 
-        guard !searchText.trimmingCharacters(
+        MantraItem(
+            title: "ॐ श्रीं महालक्ष्म्यै नमः",
+            subtitle: "A prayer to Goddess Lakshmi."
+        ),
+
+        MantraItem(
+            title: "ॐ शं शनैश्चराय नमः",
+            subtitle: "A prayer to Lord Shani."
+        ),
+
+        MantraItem(
+            title: "ॐ सूर्याय नमः",
+            subtitle: "A prayer to the Sun God."
+        )
+    ]
+
+    // MARK: - Search
+
+    private func filteredMantras(
+        _ mantras: [MantraItem]
+    ) -> [MantraItem] {
+
+        let query = searchText.trimmingCharacters(
             in: .whitespacesAndNewlines
-        ).isEmpty else {
-            return filteredMantras
+        )
+
+        guard !query.isEmpty else {
+            return mantras
         }
 
-        return filteredMantras.filter { mantra in
-
-            mantra.title.localizedCaseInsensitiveContains(searchText) ||
-            mantra.subtitle.localizedCaseInsensitiveContains(searchText)
+        return mantras.filter {
+            $0.title.localizedCaseInsensitiveContains(query) ||
+            $0.subtitle.localizedCaseInsensitiveContains(query)
         }
     }
-    
+
+    private var filteredDailyMantras: [MantraItem] {
+        filteredMantras(dailyMantras)
+    }
+
+    private var filteredCustomMantras: [MantraItem] {
+        filteredMantras(viewModel.myMantras)
+    }
+
     // MARK: - Search Bar
 
     private var searchBar: some View {
@@ -74,6 +110,7 @@ struct MantraView: View {
                 Button {
                     searchText = ""
                 } label: {
+
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(AppColors.secondaryText)
                 }
@@ -84,9 +121,143 @@ struct MantraView: View {
         .malaGlass(in: RoundedRectangle(cornerRadius: 20))
         .overlay {
             RoundedRectangle(cornerRadius: 20)
-                .stroke(AppColors.border.opacity(0.5), lineWidth: 1)
+                .stroke(
+                    AppColors.border.opacity(0.5),
+                    lineWidth: 1
+                )
         }
     }
+
+    // MARK: - Header
+
+    private var header: some View {
+
+        VStack(alignment: .leading, spacing: 15) {
+
+            Text("YOUR PERSONAL PRACTICE")
+                .font(AppFont.caption)
+                .foregroundStyle(AppColors.accent)
+
+            Text("Mantra Library")
+                .font(AppFont.title)
+                .foregroundStyle(AppColors.primaryText)
+
+            Text("Choose a mantra and return to yourself.")
+                .font(AppFont.subheading)
+                .foregroundStyle(AppColors.secondaryText)
+        }
+        .padding(.top, 30)
+    }
+
+    // MARK: - Section Header
+
+    private func sectionHeader(
+        title: String,
+        subtitle: String
+    ) -> some View {
+
+        VStack(alignment: .leading, spacing: 5) {
+
+            Text(title)
+                .font(.system(size: 25, design: .serif))
+                .foregroundStyle(AppColors.primaryText)
+
+            Text(subtitle)
+                .font(.system(size: 15))
+                .foregroundStyle(AppColors.secondaryText)
+        }
+        .padding(.bottom, 5)
+    }
+
+    // MARK: - Mantra Row
+
+    private func mantraRow(
+        _ mantra: MantraItem
+    ) -> some View {
+
+        MantraRowView(
+            mantra: mantra,
+            isSelected: selectedMantraID == mantra.id,
+            onSelect: {
+
+                selectedMantraID = mantra.id
+
+                // Send selected mantra to ChantView.
+                onBeginChant(mantra.title)
+            },
+            onDelete: {
+
+                withAnimation(.easeInOut(duration: 0.3)) {
+
+                    viewModel.deleteMantra(
+                        mantra,
+                        context: modelContext
+                    )
+                }
+            }
+        )
+        .transition(.opacity.combined(with: .move(edge: .bottom)))
+    }
+
+    // MARK: - Empty State
+
+    private var customEmptyState: some View {
+
+        VStack(spacing: 12) {
+
+            Image(systemName: "text.book.closed")
+                .font(.system(size: 35))
+                .foregroundStyle(AppColors.primary)
+
+            Text("Your personal mantras")
+                .font(.system(size: 21, design: .serif))
+                .foregroundStyle(AppColors.primaryText)
+
+            Text("Add your own mantra to begin your personal collection.")
+                .font(.system(size: 15))
+                .foregroundStyle(AppColors.secondaryText)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 30)
+    }
+
+    // MARK: - Add Mantra Button
+
+    private var addMantraButton: some View {
+
+        Button {
+
+            showAddMantra = true
+
+        } label: {
+
+            HStack(spacing: 12) {
+
+                Image(systemName: "plus.circle.fill")
+                    .font(.system(size: 21))
+
+                Text("Add your own mantra")
+                    .font(.system(size: 17, weight: .semibold))
+            }
+            .foregroundStyle(AppColors.primary)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 19)
+            .malaGlass(
+                in: RoundedRectangle(cornerRadius: 22)
+            )
+            .overlay {
+                RoundedRectangle(cornerRadius: 22)
+                    .stroke(
+                        AppColors.primary.opacity(0.4),
+                        lineWidth: 1
+                    )
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Body
 
     var body: some View {
 
@@ -96,135 +267,60 @@ struct MantraView: View {
 
                 VStack(alignment: .leading, spacing: 30) {
 
-                    // MARK: Header
-
-                    VStack(alignment: .leading, spacing: 15) {
-
-                        Text("WORDS TO RETURN TO")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(AppColors.accent)
-
-                        Text("Find your mantra")
-                            .font(.system(size: 40, design: .serif))
-                            .foregroundStyle(AppColors.primaryText)
-
-                        Text("Choose what feels close to your heart.")
-                            .font(.system(size: 19))
-                            .foregroundStyle(AppColors.secondaryText)
-                    }
-                    .padding(.top, 30)
-                    
-                    // MARK: Segmented Control
-
-                    HStack(spacing: 10) {
-
-                        segmentButton(
-                            title: "All",
-                            selected: selectedFilter == .all
-                        ) {
-                            withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) {
-                                selectedFilter = .all
-                            }
-                        }
-                        .malaGlass(in: Capsule())
-
-                        segmentButton(
-                            title: "Saved",
-                            selected: selectedFilter == .saved
-                        ) {
-                            withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) {
-                                selectedFilter = .saved
-                            }
-                        }
-                        .malaGlass(in: Capsule())
-
-                        segmentButton(
-                            title: "My mantras",
-                            selected: selectedFilter == .mine
-                        ) {
-                            withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) {
-                                selectedFilter = .mine
-                            }
-                        }
-                        .malaGlass(in: Capsule())
-                    }
-                    .padding(6)
-                    .malaGlass(in: Capsule())
-                    .animation(
-                        .spring(response: 0.4, dampingFraction: 0.75),
-                        value: selectedFilter
-                    )
-
-
-                    // MARK: Search
+                    header
 
                     searchBar
 
-                    // MARK: Mantra List
+                    // MARK: Daily Mantras
 
-                    LazyVStack(spacing: 15) {
+                    VStack(alignment: .leading, spacing: 15) {
 
-                        ForEach(displayedMantras) { mantra in
-
-                            MantraRowView(
-                                mantra: mantra,
-                                isSelected: viewModel.selectedMantraID == mantra.id,
-                                onSelect: {
-                                    withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
-                                        viewModel.selectMantra(mantra)
-                                    }
-                                },
-                                onSave: {
-                                    withAnimation(.easeInOut(duration: 0.25)) {
-                                        viewModel.toggleSaved(mantra)
-                                    }
-                                },
-                                onDelete: {
-                                    withAnimation(.easeInOut(duration: 0.3)) {
-                                        viewModel.deleteMantra(mantra)
-                                    }
-                                }
-                            )
-                            .transition(.asymmetric(
-                                insertion: .opacity.combined(with: .move(edge: .bottom)),
-                                removal: .opacity
-                            ))
-                        }
-                    }
-                    .animation(
-                        .spring(response: 0.4, dampingFraction: 0.85),
-                        value: displayedMantras
-                    )
-                    // MARK: Add Mantra Button
-
-                    Button {
-
-                        showAddMantra = true
-
-                    } label: {
-
-                        HStack(spacing: 12) {
-
-                            Image(systemName: "plus.circle.fill")
-                                .font(.system(size: 21))
-
-                            Text("Add your own mantra")
-                                .font(.system(size: 17, weight: .semibold))
-                        }
-                        .foregroundStyle(AppColors.primary)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 19)
-                        .malaGlass(
-                            in: RoundedRectangle(cornerRadius: 22)
+                        sectionHeader(
+                            title: "Daily Mantras",
+                            subtitle: "Traditional mantras for your practice."
                         )
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 22)
-                                .stroke(AppColors.primary.opacity(0.4), lineWidth: 1)
+
+                        if filteredDailyMantras.isEmpty {
+
+                            Text("No matching daily mantras.")
+                                .foregroundStyle(AppColors.secondaryText)
+
+                        } else {
+
+                            LazyVStack(spacing: 15) {
+
+                                ForEach(filteredDailyMantras) { mantra in
+                                    mantraRow(mantra)
+                                }
+                            }
                         }
                     }
-                    .padding(.top, 5)
 
-                    // MARK: Footer
+                    // MARK: My Mantras
+
+                    VStack(alignment: .leading, spacing: 15) {
+
+                        sectionHeader(
+                            title: "My Mantras",
+                            subtitle: "Your personal collection."
+                        )
+
+                        if filteredCustomMantras.isEmpty {
+
+                            customEmptyState
+
+                        } else {
+
+                            LazyVStack(spacing: 15) {
+
+                                ForEach(filteredCustomMantras) { mantra in
+                                    mantraRow(mantra)
+                                }
+                            }
+                        }
+
+                        addMantraButton
+                    }
 
                     Text("Your words. Your rhythm. Your practice.")
                         .font(.system(size: 16))
@@ -239,6 +335,12 @@ struct MantraView: View {
         }
         .background(AppColors.background.ignoresSafeArea())
 
+        // MARK: Load Custom Mantras
+
+        .onAppear {
+            viewModel.loadMantras(context: modelContext)
+        }
+
         // MARK: Add Mantra Sheet
 
         .sheet(isPresented: $showAddMantra) {
@@ -247,93 +349,10 @@ struct MantraView: View {
 
                 viewModel.addMantra(
                     title: title,
-                    subtitle: subtitle
+                    subtitle: subtitle,
+                    context: modelContext
                 )
-
-                // Automatically open My Mantras
-                selectedFilter = .mine
             }
         }
     }
-
-    // MARK: Segmented Button
-
-       private func segmentButton(
-        title: String,
-        selected: Bool,
-        action: @escaping () -> Void
-    ) -> some View {
-
-        Button {
-            action()
-        } label: {
-
-            Text(title)
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(
-                    selected
-                    ? AppColors.surface
-                    : AppColors.primary
-                )
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
-                .background {
-
-                    if selected {
-                        Capsule()
-                            .fill(AppColors.primary)
-                            .matchedGeometryEffect(
-                                id: "selectedTab",
-                                in: segmentAnimation
-                            )
-                    }
-                }
-                .contentShape(Capsule())
-                .scaleEffect(selected ? 1.0 : 0.96)
-        }
-        .buttonStyle(.plain)
-        .animation(
-            .spring(response: 0.4, dampingFraction: 0.75),
-            value: selected
-        )
-    }
-
-
-    // MARK: Empty State
-
-    private var emptyState: some View {
-
-        VStack(spacing: 12) {
-
-            Image(
-                systemName: selectedFilter == .mine
-                ? "plus.circle"
-                : "bookmark"
-            )
-            .font(.system(size: 35))
-            .foregroundStyle(AppColors.primary)
-
-            Text(
-                selectedFilter == .mine
-                ? "No personal mantras yet"
-                : "No saved mantras yet"
-            )
-            .font(.system(size: 21, design: .serif))
-            .foregroundStyle(AppColors.primaryText)
-
-            Text(
-                selectedFilter == .mine
-                ? "Create your own mantra to begin."
-                : "Save a mantra to find it here."
-            )
-            .font(.system(size: 15))
-            .foregroundStyle(AppColors.secondaryText)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 45)
-    }
-}
-
-#Preview {
-    MantraView()
 }
