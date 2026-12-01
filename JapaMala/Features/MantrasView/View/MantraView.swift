@@ -135,15 +135,15 @@ struct MantraView: View {
         VStack(alignment: .leading, spacing: 15) {
 
             Text("YOUR PERSONAL PRACTICE")
-                .font(AppFont.caption)
+                .font(AppFont.inter(12, weight: .semibold))
                 .foregroundStyle(AppColors.accent)
 
             Text("Mantra Library")
-                .font(AppFont.title)
+                .font(AppFont.lora(30, weight: .regular))
                 .foregroundStyle(AppColors.primaryText)
 
             Text("Choose a mantra and return to yourself.")
-                .font(AppFont.subheading)
+                    .font(AppFont.inter(16, weight: .regular))
                 .foregroundStyle(AppColors.secondaryText)
         }
         .padding(.top, 30)

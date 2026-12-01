@@ -8,6 +8,10 @@
 		<string>Lora-Medium.ttf</string>
 		<string>Lora-SemiBold.ttf</string>
 		<string>Lora-Bold.ttf</string>
+		<string>Inter_18pt-Bold.ttf</string>
+		<string>Inter_18pt-Regular.ttf</string>
+		<string>Inter_24pt-Medium.ttf</string>
+		<string>Inter_24pt-SemiBold.ttf</string>
 	</array>
 </dict>
 </plist>
