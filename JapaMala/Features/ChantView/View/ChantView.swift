@@ -38,6 +38,66 @@ struct ChantView: View {
         "ॐ शं शनैश्चराय नमः",
         "ॐ सूर्याय नमः"
     ]
+    
+    // MARK: - Dynamic Deity Background
+
+    private var deityBackgroundName: String? {
+        
+        switch selectedMantra {
+        case "ॐ नमः शिवाय":
+            return "shiva.png"
+
+        case "ॐ हनुमते नमः":
+            return "hanuman.png"
+
+        case "ॐ गं गणपतये नमः":
+            return "ganesha.png"
+
+        case "ॐ नमो भगवते वासुदेवाय":
+            return "vishnu.png"
+
+        case "ॐ श्रीं महालक्ष्म्यै नमः":
+            return "lakshmi.png"
+
+        case "ॐ शं शनैश्चराय नमः":
+            return "shanidev.png"
+
+        case "ॐ सूर्याय नमः":
+            return "suryadev.png"
+
+        default:
+            return nil
+        }
+    }
+
+    // MARK: - Full Screen Deity Background
+
+    @ViewBuilder
+    private var deityBackground: some View {
+
+        if let imageName = deityBackgroundName {
+
+            GeometryReader { proxy in
+
+                Image(imageName)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(
+                        width: proxy.size.width,
+                        height: proxy.size.height
+                    )
+                    .opacity(0.12)
+                    .transition(.opacity)
+            }
+            .ignoresSafeArea()
+            .id(imageName)
+
+        } else {
+
+            Color.clear
+        }
+    }
+
 
     // MARK: - User Selection
 
@@ -92,135 +152,134 @@ struct ChantView: View {
 
     var body: some View {
 
-        GeometryReader { geometry in
 
-            let compact = geometry.size.height < 750
-            let ringSize = min(geometry.size.width - 76, 280)
+            GeometryReader { geometry in
 
-            ScrollView{
-                VStack(spacing: 0) {
-                    
-                    // MARK: Header
-                    
-                    header
-                        .padding(.top, compact ? 12 : 25)
-                    
-                    Spacer(minLength: 15)
-                    
-                    // MARK: Mantra
-                    
-                    mantraSection
-                    
-                    Spacer(minLength: 10)
-                    
-                    // MARK: Chant Goal
-                    
-                    goalPicker
-                    
-                    Spacer(minLength: 15)
-                    
-                    // MARK: Mala Progress
-                    
-                    MalaProgressRing(
-                        count: count,
-                        totalChants: totalChants,
-                        beadCount: beadCount,
-                        activeBead: activeBead,
-                        isCelebrating: isCelebrating
-                    )
-                    .frame(width: ringSize, height: ringSize)
-                    
-                    Spacer(minLength: 10)
-                    
-                    // MARK: Motivation Text
-                    
-                    Text("Breathe gently. There is no hurry.")
-                        .font(.system(size: 16, weight: .regular))
-                        .foregroundStyle(AppColors.secondaryText)
-                        .multilineTextAlignment(.center)
-                    
-                    Spacer(minLength: 15)
-                    
-                    // MARK: Count Button
-                    
-                    countButton
-                    
-                    // MARK: Sound and Vibration
-                    
-                    HStack(spacing: 12) {
-                        
-                        settingButton(
-                            title: soundEnabled ? "Sound on" : "Sound off",
-                            icon: soundEnabled
-                            ? "speaker.wave.2"
-                            : "speaker.slash",
-                            isEnabled: soundEnabled
-                        ) {
-                            soundEnabled.toggle()
+                let compact = geometry.size.height < 750
+                let ringSize = min(geometry.size.width - 76, 280)
+
+                ZStack {
+
+                    // MARK: - Base Background
+                    AppColors.background
+                        .ignoresSafeArea()
+
+                    // MARK: - Fixed Full Screen Deity Background
+                    deityBackground
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+
+                    // MARK: - Chant Content
+                    ScrollView {
+                        VStack(spacing: 0) {
+
+                            header
+                                .padding(.top, compact ? 12 : 25)
+
+                            Spacer(minLength: 15)
+
+                            mantraSection
+
+                            Spacer(minLength: 10)
+
+                            goalPicker
+
+                            Spacer(minLength: 15)
+
+                            MalaProgressRing(
+                                count: count,
+                                totalChants: totalChants,
+                                beadCount: beadCount,
+                                activeBead: activeBead,
+                                isCelebrating: isCelebrating
+                            )
+                            .frame(width: ringSize, height: ringSize)
+
+                            Spacer(minLength: 10)
+
+                            Text("Breathe gently. There is no hurry.")
+                                .font(.system(size: 16))
+                                .foregroundStyle(AppColors.secondaryText)
+                                .multilineTextAlignment(.center)
+
+                            Spacer(minLength: 15)
+
+                            countButton
+
+                            HStack(spacing: 12) {
+
+                                settingButton(
+                                    title: soundEnabled ? "Sound on" : "Sound off",
+                                    icon: soundEnabled
+                                        ? "speaker.wave.2"
+                                        : "speaker.slash",
+                                    isEnabled: soundEnabled
+                                ) {
+                                    soundEnabled.toggle()
+                                }
+                                .malaGlass(in: Capsule())
+
+                                settingButton(
+                                    title: vibrationEnabled
+                                        ? "Vibration on"
+                                        : "Vibration off",
+                                    icon: "iphone.radiowaves.left.and.right",
+                                    isEnabled: vibrationEnabled
+                                ) {
+                                    vibrationEnabled.toggle()
+                                }
+                                .malaGlass(in: Capsule())
+                            }
+                            .padding(.top, 18)
+
+                            Spacer(minLength: 20)
+
+                            Button {
+                                showFinishAlert = true
+                            } label: {
+                                Text("Reset")
+                                    .font(.system(size: 17, weight: .medium))
+                                    .foregroundStyle(AppColors.secondaryText)
+                                    .frame(maxWidth: 100)
+                                    .padding(.vertical, 12)
+                            }
+                            .buttonStyle(.plain)
+                            .malaGlass(in: Capsule())
+
+                            Spacer(minLength: 12)
                         }
-                        .malaGlass(in: Capsule())
-                        
-                        settingButton(
-                            title: vibrationEnabled
-                            ? "Vibration on"
-                            : "Vibration off",
-                            icon: "iphone.radiowaves.left.and.right",
-                            isEnabled: vibrationEnabled
-                        ) {
-                            vibrationEnabled.toggle()
-                        }
-                        .malaGlass(in: Capsule())
+                        .padding(.horizontal, 22)
                     }
-                    .padding(.top, 18)
-                    
-                    Spacer(minLength: 20)
-                    
-                    // MARK: Finish Button
-                    
-                    Button {
-                        showFinishAlert = true
-                    } label: {
-                        Text("Reset")
-                            .font(.system(size: 17, weight: .medium))
-                            .foregroundStyle(AppColors.secondaryText)
-                            .frame(maxWidth: 100)
-                            .padding(.vertical, 12)
-                    }
-                    .buttonStyle(.plain)
-                    .background(
-                        AppColors.cardBackground.opacity(0.25),
-                        in: RoundedRectangle(cornerRadius: 18)
-                    )
-                    .malaGlass(in: Capsule())
-                    
-                    
-                    Spacer(minLength: 12)
+                    .scrollIndicators(.hidden)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color.clear)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .animation(
+                    .easeInOut(duration: 0.4),
+                    value: deityBackgroundName
+                )
             }
-            .padding(.horizontal, 22)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(AppColors.background)
-        }
-        .alert("Finish your practice?", isPresented: $showFinishAlert) {
+            .alert("Finish your practice?", isPresented: $showFinishAlert) {
 
-            Button("Continue", role: .cancel) { }
+                Button("Continue", role: .cancel) { }
 
-            Button("Reset", role: .destructive) {
-                count = 0
+                Button("Reset", role: .destructive) {
+                    count = 0
+                }
+
+            } message: {
+                Text("Your current chant count is \(count) of \(totalChants).")
             }
-
-        } message: {
-            Text("Your current chant count is \(count) of \(totalChants).")
-        }
-        
-        .onAppear {
-            applyIncomingMantra()
-        }
-        .onChange(of: incomingMantra) { _, newValue in
-            applyIncomingMantra()
+            .onAppear {
+                applyIncomingMantra()
+            }
+            .onChange(of: incomingMantra) { _, _ in
+                applyIncomingMantra()
+            }
         }
 
-    }
+    
     // MARK: - Receive Daily Mantra
 
 

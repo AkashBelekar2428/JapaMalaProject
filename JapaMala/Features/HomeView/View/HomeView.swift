@@ -99,7 +99,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 4) {
 
             Text("A slower start. A softer day.")
-                .font(.system(size: 14, weight: .regular))
+                .font(AppFont.inter(16, weight: .regular))
                 .foregroundStyle(AppColors.secondaryText)
 
             HStack(alignment: .center, spacing: 0) {

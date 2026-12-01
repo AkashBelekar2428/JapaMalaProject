@@ -36,13 +36,29 @@ enum AppFont {
             relativeTo: .body
         )
     }
+    
+    static func inter(
+        _ size: CGFloat,
+        weight: Font.Weight = .regular
+    ) -> Font {
 
-    // MARK: - Typography Styles
+        let fontName: String
 
-    static let largeTitle = lora(34)
-    static let title = lora(28)
-    static let heading = lora(25)
-    static let subheading = lora(21)
-    static let body = lora(18)
-    static let caption = lora(14)
+        switch weight {
+        case .medium:
+            fontName = "Inter_24pt-Medium"
+        case .semibold:
+            fontName = "Inter_24pt-SemiBold"
+        case .bold:
+            fontName = "Inter_18pt-Bold"
+        default:
+            fontName = "Inter_18pt-Regular"
+        }
+
+        return .custom(
+            fontName,
+            size: size,
+            relativeTo: .body
+        )
+    }
 }

@@ -35,7 +35,7 @@ struct HistoryView: View {
                         .foregroundStyle(AppColors.accent)
 
                     Text("Your quiet growth.")
-                        .font(AppFont.title)
+                        .font(AppFont.lora(30, weight: .regular))
                         .foregroundStyle(AppColors.primaryText)
 
                     Text("A little more present, one day at a time.")
