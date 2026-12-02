@@ -29,17 +29,17 @@ struct AddMantraView: View {
             VStack(alignment: .leading, spacing: 25) {
 
                 Text("Create a mantra")
-                    .font(.system(size: 30, design: .serif))
+                    .font(AppFont.lora(30, weight: .regular))
                     .foregroundStyle(AppColors.primaryText)
 
                 VStack(alignment: .leading, spacing: 10) {
 
                     Text("MANTRA")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(AppFont.inter(14, weight: .semibold))
                         .foregroundStyle(AppColors.accent)
 
                     TextField("Enter your mantra", text: $mantraTitle)
-                        .font(.system(size: 18))
+                        .font(AppFont.inter(16, weight: .regular))
                         .padding(18)
                         .background(AppColors.surface)
                         .clipShape(RoundedRectangle(cornerRadius: 15))
@@ -48,7 +48,7 @@ struct AddMantraView: View {
                 VStack(alignment: .leading, spacing: 10) {
 
                     Text("DESCRIPTION")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(AppFont.inter(14, weight: .semibold))
                         .foregroundStyle(AppColors.accent)
 
                     TextField(
@@ -57,7 +57,7 @@ struct AddMantraView: View {
                         axis: .vertical
                     )
                     .lineLimit(2...4)
-                    .font(.system(size: 18))
+                    .font(AppFont.inter(16, weight: .regular))
                     .padding(18)
                     .background(AppColors.surface)
                     .clipShape(RoundedRectangle(cornerRadius: 15))
@@ -73,7 +73,7 @@ struct AddMantraView: View {
                 } label: {
 
                     Text("Add Mantra")
-                        .font(.system(size: 18, weight: .semibold))
+                        .font(AppFont.inter(18, weight: .semibold))
                         .foregroundStyle(AppColors.surface)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 19)

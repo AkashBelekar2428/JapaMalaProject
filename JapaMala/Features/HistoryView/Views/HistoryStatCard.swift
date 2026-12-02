@@ -22,12 +22,12 @@ struct HistoryStatCard: View {
         VStack(alignment: .leading, spacing: 12) {
 
             Text(value.formatted())
-                .font(.system(size: 42, weight: .regular, design: .serif))
+                .font(AppFont.lora(34, weight: .regular))
                 .foregroundStyle(AppColors.primaryText)
                 .contentTransition(.numericText())
 
             Text(title)
-                .font(.system(size: 16))
+                .font(AppFont.inter(16, weight: .regular))
                 .foregroundStyle(AppColors.secondaryText)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

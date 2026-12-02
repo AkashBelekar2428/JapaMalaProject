@@ -198,7 +198,7 @@ struct ChantView: View {
                             Spacer(minLength: 10)
 
                             Text("Breathe gently. There is no hurry.")
-                                .font(.system(size: 16))
+                                .font(AppFont.inter(16, weight: .regular))
                                 .foregroundStyle(AppColors.secondaryText)
                                 .multilineTextAlignment(.center)
 
@@ -238,7 +238,7 @@ struct ChantView: View {
                                 showFinishAlert = true
                             } label: {
                                 Text("Reset")
-                                    .font(.system(size: 17, weight: .medium))
+                                    .font(AppFont.inter(14, weight: .medium))
                                     .foregroundStyle(AppColors.secondaryText)
                                     .frame(maxWidth: 100)
                                     .padding(.vertical, 12)
@@ -270,6 +270,7 @@ struct ChantView: View {
 
             } message: {
                 Text("Your current chant count is \(count) of \(totalChants).")
+                    .font(AppFont.inter(14, weight: .regular))
             }
             .onAppear {
                 applyIncomingMantra()
@@ -308,7 +309,7 @@ struct ChantView: View {
         VStack(spacing: 10) {
 
             Text("CHOOSE YOUR COUNT")
-                .font(.system(size: 11, weight: .bold))
+                .font(AppFont.inter(14, weight: .regular))
                 .foregroundStyle(AppColors.secondaryText)
 
             HStack(spacing: 8) {
@@ -328,7 +329,7 @@ struct ChantView: View {
                     } label: {
 
                         Text("\(goal)")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(AppFont.inter(16, weight: .semibold))
                             .foregroundStyle(
                                 selectedTarget == goal
                                 ? .white
@@ -367,13 +368,13 @@ struct ChantView: View {
         HStack {
 
             Text("TODAYS YOUR CHANT")
-                .font(.system(size: 12, weight: .bold))
+                .font(AppFont.inter(12, weight: .semibold))
                 .foregroundStyle(AppColors.primary)
 
             Spacer()
 
             Text("\(completedRounds + 0) MALA DONE")
-                .font(.system(size: 14, weight: .medium))
+                .font(AppFont.inter(14, weight: .regular))
                 .foregroundStyle(AppColors.secondaryText)
         }
     }
@@ -459,7 +460,7 @@ struct ChantView: View {
                     .font(.system(size: 25, weight: .medium))
 
                 Text("Tap to count")
-                    .font(.system(size: 21, weight: .semibold))
+                    .font(AppFont.inter(20, weight: .bold))
             }
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
@@ -543,7 +544,7 @@ struct ChantView: View {
                     .font(.system(size: 19, weight: .medium))
 
                 Text(title)
-                    .font(.system(size: 15, weight: .medium))
+                    .font(AppFont.inter(14, weight: .medium))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
@@ -658,21 +659,17 @@ struct MalaProgressRing: View {
                 VStack(spacing: 8) {
 
                     Text("\(count)")
-                        .font(.system(
-                            size: 82,
-                            weight: .regular,
-                            design: .serif
-                        ))
+                        .font(AppFont.lora(80, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AppColors.primaryText)
                         .contentTransition(.numericText())
 
                     Text("of \(totalChants) chants")
-                        .font(.system(size: 17))
+                        .font(AppFont.inter(16, weight: .regular))
                         .foregroundStyle(AppColors.secondaryText)
 
                     Text("ONE BEAD AT A TIME")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(AppFont.inter(12, weight: .semibold))
                         .foregroundStyle(AppColors.primary)
                         .padding(.top, 1)
                 }
