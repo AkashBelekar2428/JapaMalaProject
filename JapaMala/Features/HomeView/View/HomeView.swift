@@ -109,7 +109,7 @@ struct HomeView: View {
                     Text("Come back")
                     Text("to yourself.")
                 }
-                .font(.system(size: 32, weight: .regular, design: .serif))
+                .font(AppFont.lora(34, weight: .regular))
                 .foregroundStyle(AppColors.primaryText)
                 .fixedSize(horizontal: false, vertical: true)
                 .lineSpacing(3)
@@ -131,17 +131,17 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 18) {
 
             Text("A GENTLE REMINDER")
-                .font(.system(size: 12, weight: .semibold))
+                .font(AppFont.inter(12, weight: .semibold))
                 .foregroundStyle(AppColors.accent)
 
             Text("No rush. No perfect way.\nJust one bead, one breath.")
-                .font(.system(size: 20, weight: .regular, design: .serif))
+                .font(AppFont.lora(20, weight: .regular))
                 .foregroundStyle(AppColors.primaryText)
                 .fixedSize(horizontal: false, vertical: true)
                 .lineSpacing(5)
 
             Text("A little practice is enough for today.")
-                .font(.system(size: 14, weight: .regular))
+                .font(AppFont.inter(14, weight: .regular))
                 .foregroundStyle(AppColors.secondaryText)
                 .padding(.top, 8)
         }

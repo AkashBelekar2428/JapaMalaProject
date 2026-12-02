@@ -31,7 +31,7 @@ struct HistoryView: View {
                 VStack(alignment: .leading, spacing: 14) {
 
                     Text("EVERY RETURN COUNTS")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(AppFont.inter(12, weight: .semibold))
                         .foregroundStyle(AppColors.accent)
 
                     Text("Your quiet growth.")
@@ -39,7 +39,7 @@ struct HistoryView: View {
                         .foregroundStyle(AppColors.primaryText)
 
                     Text("A little more present, one day at a time.")
-                        .font(.system(size: 20))
+                        .font(AppFont.inter(16, weight: .regular))
                         .foregroundStyle(AppColors.secondaryText)
                 }
                 .padding(.top, 30)
@@ -70,16 +70,16 @@ struct HistoryView: View {
                 VStack(alignment: .leading, spacing: 15) {
 
                     Text("MORE THAN A NUMBER")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(AppFont.inter(12, weight: .semibold))
                         .foregroundStyle(AppColors.accent)
 
                     Text("The peace you carry matters more than the count.")
-                        .font(.system(size: 28, design: .serif))
+                        .font(AppFont.lora(22, weight: .regular))
                         .foregroundStyle(AppColors.primaryText)
                         .fixedSize(horizontal: false, vertical: true)
 
                     Text("Missed a day? Begin again, gently.")
-                        .font(.system(size: 17))
+                        .font(AppFont.inter(14, weight: .regular))
                         .foregroundStyle(AppColors.secondaryText)
                 }
                 .padding(.top, 10)

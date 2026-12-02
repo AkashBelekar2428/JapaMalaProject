@@ -23,23 +23,18 @@ struct MantraRowView: View {
 
                     Text(mantra.title)
                         .font(
-                            .system(
-                                size: 25,
-                                weight: .regular,
-                                design: .serif
-                            )
-                        )
+                            AppFont.lora(26, weight: .regular ))
                         .foregroundStyle(AppColors.primaryText)
                         .multilineTextAlignment(.leading)
 
                     Text(mantra.subtitle)
-                        .font(.system(size: 16))
+                        .font(AppFont.inter(16, weight: .regular))
                         .foregroundStyle(AppColors.secondaryText)
                         .multilineTextAlignment(.leading)
 
                     if isSelected {
                         Text("Selected for your practice")
-                            .font(.system(size: 15, weight: .medium))
+                            .font(AppFont.inter(16, weight: .medium))
                             .foregroundStyle(AppColors.primary)
                             .padding(.top, 7)
                     }
@@ -50,7 +45,7 @@ struct MantraRowView: View {
                 if isSelected {
 
                     Image(systemName: "checkmark")
-                        .font(.system(size: 23, weight: .semibold))
+                        .font(AppFont.inter(24, weight: .semibold))
                         .foregroundStyle(AppColors.surface)
                         .frame(width: 70, height: 70)
                         .background(AppColors.primary)
@@ -59,7 +54,7 @@ struct MantraRowView: View {
                 } else {
 
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 20, weight: .medium))
+                        .font(AppFont.inter(24, weight: .semibold))
                         .foregroundStyle(AppColors.primary)
                 }
             }

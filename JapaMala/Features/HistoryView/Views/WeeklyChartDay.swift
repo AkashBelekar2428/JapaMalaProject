@@ -22,7 +22,7 @@ struct WeeklyChartDay: View {
 
             // Chant Count
             Text(count.formatted())
-                .font(.system(size: 11, weight: .medium))
+                .font(AppFont.inter(12, weight: .medium))
                 .foregroundStyle(AppColors.secondaryText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -37,7 +37,7 @@ struct WeeklyChartDay: View {
 
             // Weekday
             Text(weekday)
-                .font(.system(size: 14, weight: .medium))
+                .font(AppFont.inter(14, weight: .medium))
                 .foregroundStyle(
                     isToday
                     ? AppColors.primary

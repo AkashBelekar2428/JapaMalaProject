@@ -101,7 +101,7 @@ struct MantraView: View {
                 .foregroundStyle(AppColors.primary)
 
             TextField("Search mantras...", text: $searchText)
-                .font(.system(size: 17))
+                .font(AppFont.inter(16, weight: .semibold))
                 .foregroundStyle(AppColors.primaryText)
                 .autocorrectionDisabled()
 
@@ -159,11 +159,11 @@ struct MantraView: View {
         VStack(alignment: .leading, spacing: 5) {
 
             Text(title)
-                .font(.system(size: 25, design: .serif))
+                .font(AppFont.inter(26, weight: .semibold))
                 .foregroundStyle(AppColors.primaryText)
 
             Text(subtitle)
-                .font(.system(size: 15))
+                .font(AppFont.inter(16, weight: .regular))
                 .foregroundStyle(AppColors.secondaryText)
         }
         .padding(.bottom, 5)
@@ -210,11 +210,11 @@ struct MantraView: View {
                 .foregroundStyle(AppColors.primary)
 
             Text("Your personal mantras")
-                .font(.system(size: 21, design: .serif))
+                .font(AppFont.inter(20, weight: .regular))
                 .foregroundStyle(AppColors.primaryText)
 
             Text("Add your own mantra to begin your personal collection.")
-                .font(.system(size: 15))
+                .font(AppFont.inter(14, weight: .regular))
                 .foregroundStyle(AppColors.secondaryText)
                 .multilineTextAlignment(.center)
         }
@@ -238,7 +238,7 @@ struct MantraView: View {
                     .font(.system(size: 21))
 
                 Text("Add your own mantra")
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(AppFont.inter(18, weight: .semibold))
             }
             .foregroundStyle(AppColors.primary)
             .frame(maxWidth: .infinity)
@@ -323,7 +323,7 @@ struct MantraView: View {
                     }
 
                     Text("Your words. Your rhythm. Your practice.")
-                        .font(.system(size: 16))
+                        .font(AppFont.inter(14, weight: .regular))
                         .foregroundStyle(AppColors.secondaryText)
                         .frame(maxWidth: .infinity)
                         .multilineTextAlignment(.center)

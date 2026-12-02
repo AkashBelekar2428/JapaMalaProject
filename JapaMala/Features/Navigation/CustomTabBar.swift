@@ -43,7 +43,7 @@ struct CustomTabBar: View {
                         
                         // Tab Title
                         Text(tab.title)
-                            .font(.system(size: 16, weight: .medium))
+                            .font(AppFont.lora(12, weight: .semibold))
                     }
                     .foregroundStyle(
                         isSelected

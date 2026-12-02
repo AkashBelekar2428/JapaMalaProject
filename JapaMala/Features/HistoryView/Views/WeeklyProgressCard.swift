@@ -21,13 +21,13 @@ struct WeeklyProgressCard: View {
             
             HStack {
                 Text("This week")
-                    .font(.system(size: 23, weight: .semibold))
+                    .font(AppFont.inter(20, weight: .regular))
                     .foregroundStyle(AppColors.primaryText)
                 
                 Spacer()
                 
                 Text(viewModel.weekDateRange)
-                    .font(.system(size: 15))
+                    .font(AppFont.lora(16, weight: .regular))
                     .foregroundStyle(AppColors.secondaryText)
             }
             
@@ -36,7 +36,7 @@ struct WeeklyProgressCard: View {
             HStack(alignment: .center, spacing: 12) {
                 
                 Text("\(viewModel.weeklyPracticeDays)")
-                    .font(.system(size: 76, weight: .regular, design: .serif))
+                    .font(AppFont.inter(76, weight: .regular))
                     .foregroundStyle(AppColors.primaryText)
                     .contentTransition(.numericText())
                 
@@ -44,7 +44,7 @@ struct WeeklyProgressCard: View {
                     Text("days of showing up")
                     Text("for yourself")
                 }
-                .font(.system(size: 17))
+                .font(AppFont.lora(16, weight: .regular))
                 .foregroundStyle(AppColors.primaryText)
                 
                 Spacer()
@@ -57,13 +57,13 @@ struct WeeklyProgressCard: View {
                 
                 HStack {
                     Text("Daily chanting")
-                        .font(.system(size: 18, weight: .semibold))
+                        .font(AppFont.inter(18, weight: .semibold))
                         .foregroundStyle(AppColors.primaryText)
                     
                     Spacer()
                     
                     Text("\(viewModel.weeklyChants.formatted()) chants")
-                        .font(.system(size: 14, weight: .medium))
+                        .font(AppFont.inter(16, weight: .medium))
                         .foregroundStyle(AppColors.secondaryText)
                 }
                 
@@ -93,7 +93,7 @@ struct WeeklyProgressCard: View {
                 
                 if viewModel.weeklyChants == 0 {
                     Text("Your chanting journey starts with one mantra.")
-                        .font(.system(size: 14))
+                        .font(AppFont.inter(14, weight: .regular))
                         .foregroundStyle(AppColors.secondaryText)
                         .frame(maxWidth: .infinity)
                         .multilineTextAlignment(.center)
