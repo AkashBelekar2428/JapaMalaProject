@@ -12,9 +12,9 @@ import UIKit
 import SwiftData
 
 struct ChantView: View {
-
+    
     // MARK: - Properties
-
+    
     @State private var count = 0
     @State private var soundEnabled = false
     @State private var vibrationEnabled = true
@@ -26,9 +26,9 @@ struct ChantView: View {
     @Binding var incomingMantra: String?
     
     // MARK: - Chant Options
-
+    
     private let chantOptions = [11, 21, 54, 108]
-
+    
     private let mantraOptions = [
         "ॐ नमः शिवाय",
         "ॐ हनुमते नमः",
@@ -40,45 +40,45 @@ struct ChantView: View {
     ]
     
     // MARK: - Dynamic Deity Background
-
+    
     private var deityBackgroundName: String? {
         
         switch selectedMantra {
         case "ॐ नमः शिवाय":
             return "shiva.png"
-
+            
         case "ॐ हनुमते नमः":
             return "hanuman.png"
-
+            
         case "ॐ गं गणपतये नमः":
             return "ganesha.png"
-
+            
         case "ॐ नमो भगवते वासुदेवाय":
             return "vishnu.png"
-
+            
         case "ॐ श्रीं महालक्ष्म्यै नमः":
             return "lakshmi.png"
-
+            
         case "ॐ शं शनैश्चराय नमः":
             return "shanidev.png"
-
+            
         case "ॐ सूर्याय नमः":
             return "suryadev.png"
-
+            
         default:
             return nil
         }
     }
-
+    
     // MARK: - Full Screen Deity Background
-
+    
     @ViewBuilder
     private var deityBackground: some View {
-
+        
         if let imageName = deityBackgroundName {
-
+            
             GeometryReader { proxy in
-
+                
                 Image(imageName)
                     .resizable()
                     .scaledToFit()
@@ -91,54 +91,54 @@ struct ChantView: View {
             }
             .ignoresSafeArea()
             .id(imageName)
-
+            
         } else {
-
+            
             Color.clear
         }
     }
-
-
+    
+    
     // MARK: - User Selection
-
+    
     @State private var selectedTarget = 11
-
+    
     @State private var selectedMantra = "ॐ नमः शिवाय"
-
+    
     @State private var completedRounds = 0
     
     @Environment(\.modelContext) private var modelContext
-
+    
     // MARK: - Dynamic Values
-
+    
     private var totalChants: Int {
         selectedTarget
     }
-
+    
     private var beadCount: Int {
         selectedTarget
     }
-
+    
     // MARK: - Computed Properties
-
+    
     private var activeBead: Int {
         min(count, beadCount - 1)
     }
-  
+    
     // MARK: - Save Completed Chant Session
-
+    
     private func saveChantSession() {
-
+        
         guard count > 0 else { return }
-
+        
         let session = JapaSession(
             mantraTitle: selectedMantra,
             sessionDate: .now,
             chantCount: count
         )
-
+        
         modelContext.insert(session)
-
+        
         do {
             try modelContext.save()
             print("Successfully saved \(count) chants!")
@@ -146,188 +146,188 @@ struct ChantView: View {
             print("Failed to save chanting session: \(error.localizedDescription)")
         }
     }
-
+    
     
     // MARK: - Body
-
+    
     var body: some View {
-
-
-            GeometryReader { geometry in
-
-                let compact = geometry.size.height < 750
-                let ringSize = min(geometry.size.width - 76, 280)
-
-                ZStack {
-
-                    // MARK: - Base Background
-                    AppColors.background
-                        .ignoresSafeArea()
-
-                    // MARK: - Fixed Full Screen Deity Background
-                    deityBackground
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-
-                    // MARK: - Chant Content
-                    ScrollView {
-                        VStack(spacing: 0) {
-
-                            header
-                                .padding(.top, compact ? 12 : 25)
-
-                            Spacer(minLength: 15)
-
-                            mantraSection
-
-                            Spacer(minLength: 10)
-
-                            goalPicker
-
-                            Spacer(minLength: 15)
-
-                            MalaProgressRing(
-                                count: count,
-                                totalChants: totalChants,
-                                beadCount: beadCount,
-                                activeBead: activeBead,
-                                isCelebrating: isCelebrating
-                            )
-                            .frame(width: ringSize, height: ringSize)
-
-                            Spacer(minLength: 10)
-
-                            Text("Breathe gently. There is no hurry.")
-                                .font(AppFont.inter(16, weight: .regular))
-                                .foregroundStyle(AppColors.secondaryText)
-                                .multilineTextAlignment(.center)
-
-                            Spacer(minLength: 15)
-
-                            countButton
-
-                            HStack(spacing: 12) {
-
-                                settingButton(
-                                    title: soundEnabled ? "Sound on" : "Sound off",
-                                    icon: soundEnabled
-                                        ? "speaker.wave.2"
-                                        : "speaker.slash",
-                                    isEnabled: soundEnabled
-                                ) {
-                                    soundEnabled.toggle()
-                                }
-                                .malaGlass(in: Capsule())
-
-                                settingButton(
-                                    title: vibrationEnabled
-                                        ? "Vibration on"
-                                        : "Vibration off",
-                                    icon: "iphone.radiowaves.left.and.right",
-                                    isEnabled: vibrationEnabled
-                                ) {
-                                    vibrationEnabled.toggle()
-                                }
-                                .malaGlass(in: Capsule())
+        
+        
+        GeometryReader { geometry in
+            
+            let compact = geometry.size.height < 750
+            let ringSize = min(geometry.size.width - 76, 280)
+            
+            ZStack {
+                
+                // MARK: - Base Background
+                AppColors.background
+                    .ignoresSafeArea()
+                
+                // MARK: - Fixed Full Screen Deity Background
+                deityBackground
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                
+                // MARK: - Chant Content
+                ScrollView {
+                    VStack(spacing: 0) {
+                        
+                        header
+                            .padding(.top, compact ? 12 : 25)
+                        
+                        Spacer(minLength: 15)
+                        
+                        mantraSection
+                        
+                        Spacer(minLength: 10)
+                        
+                        goalPicker
+                        
+                        Spacer(minLength: 15)
+                        
+                        MalaProgressRing(
+                            count: count,
+                            totalChants: totalChants,
+                            beadCount: beadCount,
+                            activeBead: activeBead,
+                            isCelebrating: isCelebrating
+                        )
+                        .frame(width: ringSize, height: ringSize)
+                        
+                        Spacer(minLength: 10)
+                        
+                        Text("Breathe gently. There is no hurry.")
+                            .font(AppFont.inter(16, weight: .regular))
+                            .foregroundStyle(AppColors.secondaryText)
+                            .multilineTextAlignment(.center)
+                        
+                        Spacer(minLength: 15)
+                        
+                        countButton
+                        
+                        HStack(spacing: 12) {
+                            
+                            settingButton(
+                                title: soundEnabled ? "Sound on" : "Sound off",
+                                icon: soundEnabled
+                                ? "speaker.wave.2"
+                                : "speaker.slash",
+                                isEnabled: soundEnabled
+                            ) {
+                                soundEnabled.toggle()
                             }
-                            .padding(.top, 18)
-
-                            Spacer(minLength: 20)
-
-                            Button {
-                                showFinishAlert = true
-                            } label: {
-                                Text("Reset")
-                                    .font(AppFont.inter(14, weight: .medium))
-                                    .foregroundStyle(AppColors.secondaryText)
-                                    .frame(maxWidth: 100)
-                                    .padding(.vertical, 12)
-                            }
-                            .buttonStyle(.plain)
                             .malaGlass(in: Capsule())
-
-                            Spacer(minLength: 12)
+                            
+                            settingButton(
+                                title: vibrationEnabled
+                                ? "Vibration on"
+                                : "Vibration off",
+                                icon: "iphone.radiowaves.left.and.right",
+                                isEnabled: vibrationEnabled
+                            ) {
+                                vibrationEnabled.toggle()
+                            }
+                            .malaGlass(in: Capsule())
                         }
-                        .padding(.horizontal, 22)
+                        .padding(.top, 18)
+                        
+                        Spacer(minLength: 20)
+                        
+                        Button {
+                            showFinishAlert = true
+                        } label: {
+                            Text("Reset")
+                                .font(AppFont.inter(14, weight: .medium))
+                                .foregroundStyle(AppColors.secondaryText)
+                                .frame(maxWidth: 100)
+                                .padding(.vertical, 12)
+                        }
+                        .buttonStyle(.plain)
+                        .malaGlass(in: Capsule())
+                        
+                        Spacer(minLength: 12)
                     }
-                    .scrollIndicators(.hidden)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.clear)
+                    .padding(.horizontal, 22)
                 }
+                .scrollIndicators(.hidden)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .animation(
-                    .easeInOut(duration: 0.4),
-                    value: deityBackgroundName
-                )
+                .background(Color.clear)
             }
-            .alert("Finish your practice?", isPresented: $showFinishAlert) {
-
-                Button("Continue", role: .cancel) { }
-
-                Button("Reset", role: .destructive) {
-                    count = 0
-                }
-
-            } message: {
-                Text("Your current chant count is \(count) of \(totalChants).")
-                    .font(AppFont.inter(14, weight: .regular))
-            }
-            .onAppear {
-                applyIncomingMantra()
-            }
-            .onChange(of: incomingMantra) { _, _ in
-                applyIncomingMantra()
-            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .animation(
+                .easeInOut(duration: 0.4),
+                value: deityBackgroundName
+            )
         }
-
+        .alert("Finish your practice?", isPresented: $showFinishAlert) {
+            
+            Button("Continue", role: .cancel) { }
+            
+            Button("Reset", role: .destructive) {
+                count = 0
+            }
+            
+        } message: {
+            Text("Your current chant count is \(count) of \(totalChants).")
+                .font(AppFont.inter(14, weight: .regular))
+        }
+        .onAppear {
+            applyIncomingMantra()
+        }
+        .onChange(of: incomingMantra) { _, _ in
+            applyIncomingMantra()
+        }
+    }
+    
     
     // MARK: - Receive Daily Mantra
-
-
+    
+    
     private func applyIncomingMantra() {
-
+        
         guard let mantra = incomingMantra,
               !mantra.trimmingCharacters(
                 in: .whitespacesAndNewlines
               ).isEmpty
-        else {
+                else {
             return
         }
-
+        
         selectedMantra = mantra
-
+        
         // Start a fresh chanting session.
         count = 0
         completedRounds = 0
-
+        
         incomingMantra = nil
     }
     
     
     private var goalPicker: some View {
-
+        
         VStack(spacing: 10) {
-
+            
             Text("CHOOSE YOUR COUNT")
                 .font(AppFont.inter(14, weight: .regular))
                 .foregroundStyle(AppColors.secondaryText)
-
+            
             HStack(spacing: 8) {
-
+                
                 ForEach(chantOptions, id: \.self) { goal in
-
+                    
                     Button {
-
+                        
                         guard !isCompleting else { return }
-
+                        
                         withAnimation(.spring(response: 0.3)) {
                             selectedTarget = goal
                             count = 0
                             completedRounds = 0
                         }
-
+                        
                     } label: {
-
+                        
                         Text("\(goal)")
                             .font(AppFont.inter(16, weight: .semibold))
                             .foregroundStyle(
@@ -359,28 +359,28 @@ struct ChantView: View {
     private var totalRounds: Int {
         max(1, selectedTarget / 108)
     }
-
-
+    
+    
     // MARK: - Header
-
+    
     private var header: some View {
-
+        
         HStack {
-
+            
             Text("TODAYS YOUR CHANT")
                 .font(AppFont.inter(12, weight: .semibold))
                 .foregroundStyle(AppColors.primary)
-
+            
             Spacer()
-
+            
             Text("\(completedRounds + 0) MALA DONE")
                 .font(AppFont.inter(14, weight: .regular))
                 .foregroundStyle(AppColors.secondaryText)
         }
     }
-
+    
     // MARK: - Mantra Section
-
+    
     private var mantraSection: some View {
         VStack(spacing: 9) {
             Menu {
@@ -405,7 +405,7 @@ struct ChantView: View {
                         ))
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
-
+                    
                     Image(systemName: "chevron.down")
                         .font(.system(size: 12, weight: .medium))
                 }
@@ -413,32 +413,32 @@ struct ChantView: View {
             }
         }
     }
-
+    
     private func selectMantra(_ mantra: String) {
-
+        
         withAnimation(.spring(response: 0.35)) {
             selectedMantra = mantra
             count = 0
             completedRounds = 0
         }
     }
-
+    
     // MARK: - Count Button
-
+    
     private var countButton: some View {
-
+        
         Button {
-
+            
             guard count < totalChants && !isCompleting else {
                 return
             }
-
+            
             let nextCount = count + 1
-
+            
             withAnimation(.spring(response: 0.4)) {
                 count = nextCount
             }
-
+            
             if nextCount == totalChants {
                 completeMala()
             } else {
@@ -446,19 +446,19 @@ struct ChantView: View {
                     UIImpactFeedbackGenerator(style: .light)
                         .impactOccurred()
                 }
-
+                
                 if soundEnabled {
                     AudioServicesPlaySystemSound(1104)
                 }
             }
-
+            
         } label: {
-
+            
             HStack(spacing: 14) {
-
+                
                 Image(systemName: "plus")
                     .font(.system(size: 25, weight: .medium))
-
+                
                 Text("Tap to count")
                     .font(AppFont.inter(20, weight: .bold))
             }
@@ -482,42 +482,42 @@ struct ChantView: View {
         .disabled(isCompleting)
         .opacity(isCompleting ? 0.7 : 1)
     }
-
+    
     // MARK: - Complete Mala
-
+    
     private func completeMala() {
-
+        
         guard !isCompleting else { return }
-
+        
         isCompleting = true
         completedRounds += 1
-
+        
         // Save completed chanting session
         saveChantSession()
-
+        
         // Completion vibration
         if vibrationEnabled {
             UINotificationFeedbackGenerator()
                 .notificationOccurred(.success)
         }
-
+        
         // Completion sound
         if soundEnabled {
             AudioServicesPlaySystemSound(1025)
         }
-
+        
         // Celebration animation
         withAnimation(.easeInOut(duration: 0.3)) {
             isCelebrating = true
         }
-
+        
         // Reset for next round
         Task { @MainActor in
-
+            
             try? await Task.sleep(
                 nanoseconds: 1_200_000_000
             )
-
+            
             withAnimation(.spring(response: 0.6)) {
                 count = 0
                 isCelebrating = false
@@ -525,24 +525,24 @@ struct ChantView: View {
             }
         }
     }
-
-
+    
+    
     // MARK: - Setting Button
-
+    
     private func settingButton(
         title: String,
         icon: String,
         isEnabled: Bool,
         action: @escaping () -> Void
     ) -> some View {
-
+        
         Button(action: action) {
-
+            
             HStack(spacing: 9) {
-
+                
                 Image(systemName: icon)
                     .font(.system(size: 19, weight: .medium))
-
+                
                 Text(title)
                     .font(AppFont.inter(14, weight: .medium))
                     .lineLimit(1)
@@ -566,18 +566,18 @@ struct ChantView: View {
 // MARK: - Mala Progress Ring
 
 struct MalaProgressRing: View {
-
+    
     let count: Int
     let totalChants: Int
     let beadCount: Int
     let activeBead: Int
     let isCelebrating: Bool
-
+    
     private let radius: CGFloat = 118
-
+    
     // Dynamic bead sizes
     private var beadSize: CGFloat {
-
+        
         switch beadCount {
         case 1...11: return 13
         case 12...30: return 10
@@ -585,61 +585,61 @@ struct MalaProgressRing: View {
         default: return 5.5
         }
     }
-
+    
     var body: some View {
-
+        
         GeometryReader { geometry in
-
+            
             let centerX = geometry.size.width / 2
             let centerY = geometry.size.height / 2
-
+            
             ZStack {
-
+                
                 // MARK: Circular Beads
-
+                
                 ForEach(0..<beadCount, id: \.self) { index in
-
+                    
                     let angle = Double(index) *
-                        (360.0 / Double(beadCount))
-
+                    (360.0 / Double(beadCount))
+                    
                     let radians = angle * .pi / 180
-
+                    
                     let x = centerX +
-                        radius * sin(radians)
-
+                    radius * sin(radians)
+                    
                     let y = centerY -
-                        radius * cos(radians)
-
+                    radius * cos(radians)
+                    
                     Circle()
-
+                    
                         .fill(beadColor(for: index))
-
+                    
                         .frame(
                             width: index == activeBead
-                                ? beadSize + 3
-                                : beadSize,
+                            ? beadSize + 3
+                            : beadSize,
                             height: index == activeBead
-                                ? beadSize + 3
-                                : beadSize
+                            ? beadSize + 3
+                            : beadSize
                         )
-
+                    
                         .position(x: x, y: y)
-
+                    
                         .scaleEffect(
                             isCelebrating ? 1.35 : 1.0
                         )
-
+                    
                         .opacity(
                             isCelebrating ? 0.75 : 1.0
                         )
-
+                    
                         .shadow(
                             color: index == activeBead
-                                ? AppColors.accent.opacity(0.3)
-                                : .clear,
+                            ? AppColors.accent.opacity(0.3)
+                            : .clear,
                             radius: 5
                         )
-
+                    
                         .animation(
                             .spring(
                                 response: 0.4,
@@ -647,27 +647,27 @@ struct MalaProgressRing: View {
                             ),
                             value: activeBead
                         )
-
+                    
                         .animation(
                             .easeInOut(duration: 0.3),
                             value: isCelebrating
                         )
                 }
-
+                
                 // MARK: Center Counter
-
+                
                 VStack(spacing: 8) {
-
+                    
                     Text("\(count)")
                         .font(AppFont.lora(80, weight: .regular))
                         .monospacedDigit()
                         .foregroundStyle(AppColors.primaryText)
                         .contentTransition(.numericText())
-
+                    
                     Text("of \(totalChants) chants")
                         .font(AppFont.inter(16, weight: .regular))
                         .foregroundStyle(AppColors.secondaryText)
-
+                    
                     Text("ONE BEAD AT A TIME")
                         .font(AppFont.inter(12, weight: .semibold))
                         .foregroundStyle(AppColors.primary)
@@ -685,19 +685,19 @@ struct MalaProgressRing: View {
             )
         }
     }
-
+    
     // MARK: Bead Color
-
+    
     private func beadColor(for index: Int) -> Color {
-
+        
         if index < activeBead {
             return AppColors.primary
         }
-
+        
         if index == activeBead {
             return AppColors.accent
         }
-
+        
         return AppColors.cardBackground
     }
 }

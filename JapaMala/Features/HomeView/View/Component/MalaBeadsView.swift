@@ -10,29 +10,29 @@ import SwiftUI
 public import Combine
 
 struct MalaBeadsView: View {
-
+    
     private let beadCount = 18
     private let radius: CGFloat = 42
-
+    
     @State private var activeBead = 0
-
+    
     // Animation timer
     private let timer = Timer.publish(
         every: 1.5,
         on: .main,
         in: .common
     ).autoconnect()
-
+    
     var body: some View {
-
+        
         ZStack {
-
+            
             // Mala beads
             ForEach(0..<beadCount, id: \.self) { index in
-
+                
                 let angle = Double(index) *
-                    (360.0 / Double(beadCount))
-
+                (360.0 / Double(beadCount))
+                
                 Circle()
                     .fill(
                         index == activeBead
@@ -65,7 +65,7 @@ struct MalaBeadsView: View {
                         value: activeBead
                     )
             }
-
+            
             // Guru bead - stationary
             Circle()
                 .fill(AppColors.accent)
@@ -81,7 +81,7 @@ struct MalaBeadsView: View {
                 .offset(y: 53)
         }
         .frame(width: 124, height: 124)
-
+        
         // Move one bead at a time
         .onReceive(timer) { _ in
             withAnimation(.spring(
@@ -91,7 +91,7 @@ struct MalaBeadsView: View {
                 activeBead = (activeBead + 1) % beadCount
             }
         }
-
+        
         .accessibilityLabel("Japa Mala with sequentially moving beads")
     }
 }

@@ -9,10 +9,10 @@
 import Foundation
 
 enum DailyDeity: Int, CaseIterable, Identifiable {
-
+    
     // Calendar weekday:
     // Sunday = 1, Monday = 2 ... Saturday = 7
-
+    
     case sunday = 1
     case monday = 2
     case tuesday = 3
@@ -20,11 +20,11 @@ enum DailyDeity: Int, CaseIterable, Identifiable {
     case thursday = 5
     case friday = 6
     case saturday = 7
-
+    
     var id: Int { rawValue }
-
+    
     // MARK: - Deity Name
-
+    
     var name: String {
         switch self {
         case .monday:
@@ -43,9 +43,9 @@ enum DailyDeity: Int, CaseIterable, Identifiable {
             return "Surya Dev"
         }
     }
-
+    
     // MARK: - Day Name
-
+    
     var dayName: String {
         switch self {
         case .monday: return "Monday"
@@ -57,10 +57,10 @@ enum DailyDeity: Int, CaseIterable, Identifiable {
         case .sunday: return "Sunday"
         }
     }
-
-
+    
+    
     // MARK: - Mantra
-
+    
     var mantra: String {
         switch self {
         case .monday:
@@ -79,9 +79,9 @@ enum DailyDeity: Int, CaseIterable, Identifiable {
             return "ॐ सूर्याय नमः"
         }
     }
-
+    
     // MARK: - Transliteration
-
+    
     var transliteration: String {
         switch self {
         case .monday:
@@ -100,9 +100,9 @@ enum DailyDeity: Int, CaseIterable, Identifiable {
             return "Om Suryaya Namah"
         }
     }
-
+    
     // MARK: - Description
-
+    
     var description: String {
         switch self {
         case .monday:
@@ -121,9 +121,9 @@ enum DailyDeity: Int, CaseIterable, Identifiable {
             return "Begin your day with gratitude to Surya Dev."
         }
     }
-
+    
     // MARK: - Emoji
-
+    
     var imageName: String {
         switch self {
         case .monday:    return "shiva.png"
@@ -141,10 +141,10 @@ enum DailyDeity: Int, CaseIterable, Identifiable {
             .weekday,
             from: date
         )
-
+        
         return DailyDeity(rawValue: weekday) ?? .sunday
     }
-
+    
     static var today: DailyDeity {
         forDate(Date())
     }

@@ -12,12 +12,12 @@ import SwiftData
 //MARK: SwiftData persistence
 @Model
 final class JapaSession {
-
+    
     var id: UUID
     var mantraTitle: String
     var sessionDate: Date
     var chantCount: Int
-
+    
     init(
         mantraTitle: String,
         sessionDate: Date = .now,

@@ -12,14 +12,14 @@ import SwiftData
 
 @Model
 final class Mantra {
-
+    
     @Attribute(.unique)
     var id: UUID
-
+    
     var title: String
     var subtitle: String
     var createdAt: Date
-
+    
     init(
         id: UUID = UUID(),
         title: String,
@@ -35,12 +35,12 @@ final class Mantra {
 
 // Used to display both predefined and custom mantras.
 struct MantraItem: Identifiable, Equatable {
-
+    
     let id: UUID
     let title: String
     let subtitle: String
     let isCustom: Bool
-
+    
     init(
         id: UUID = UUID(),
         title: String,
@@ -52,7 +52,7 @@ struct MantraItem: Identifiable, Equatable {
         self.subtitle = subtitle
         self.isCustom = isCustom
     }
-
+    
     init(mantra: Mantra) {
         self.id = mantra.id
         self.title = mantra.title

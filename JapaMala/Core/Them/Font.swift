@@ -9,16 +9,16 @@
 import SwiftUI
 
 enum AppFont {
-
+    
     // MARK: - Lora
-
+    
     static func lora(
         _ size: CGFloat,
         weight: Font.Weight = .regular
     ) -> Font {
-
+        
         let fontName: String
-
+        
         switch weight {
         case .medium:
             fontName = "Lora-Medium"
@@ -29,7 +29,7 @@ enum AppFont {
         default:
             fontName = "Lora-Regular"
         }
-
+        
         return .custom(
             fontName,
             size: size,
@@ -41,9 +41,9 @@ enum AppFont {
         _ size: CGFloat,
         weight: Font.Weight = .regular
     ) -> Font {
-
+        
         let fontName: String
-
+        
         switch weight {
         case .medium:
             fontName = "Inter_24pt-Medium"
@@ -54,7 +54,7 @@ enum AppFont {
         default:
             fontName = "Inter_18pt-Regular"
         }
-
+        
         return .custom(
             fontName,
             size: size,

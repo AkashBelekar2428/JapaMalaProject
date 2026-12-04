@@ -12,21 +12,21 @@ import SwiftData
 
 @main
 struct JapaMalaApp: App {
-
+    
     @State private var showHome = false
-
+    
     var body: some Scene {
-
+        
         WindowGroup {
-
+            
             Group {
-
+                
                 if showHome {
-
+                    
                     RootView()
-
+                    
                 } else {
-
+                    
                     SplashView {
                         withAnimation(.easeInOut(duration: 0.5)) {
                             showHome = true

@@ -7,31 +7,31 @@
 import SwiftUI
 
 struct MantraRowView: View {
-
+    
     let mantra: MantraItem
     let isSelected: Bool
     let onSelect: () -> Void
     let onDelete: () -> Void
-
+    
     var body: some View {
-
+        
         Button(action: onSelect) {
-
+            
             HStack(alignment: .center, spacing: 16) {
-
+                
                 VStack(alignment: .leading, spacing: 10) {
-
+                    
                     Text(mantra.title)
                         .font(
                             AppFont.lora(26, weight: .regular ))
                         .foregroundStyle(AppColors.primaryText)
                         .multilineTextAlignment(.leading)
-
+                    
                     Text(mantra.subtitle)
                         .font(AppFont.inter(16, weight: .regular))
                         .foregroundStyle(AppColors.secondaryText)
                         .multilineTextAlignment(.leading)
-
+                    
                     if isSelected {
                         Text("Selected for your practice")
                             .font(AppFont.inter(16, weight: .medium))
@@ -39,20 +39,20 @@ struct MantraRowView: View {
                             .padding(.top, 7)
                     }
                 }
-
+                
                 Spacer(minLength: 4)
-
+                
                 if isSelected {
-
+                    
                     Image(systemName: "checkmark")
                         .font(AppFont.inter(24, weight: .semibold))
                         .foregroundStyle(AppColors.surface)
                         .frame(width: 70, height: 70)
                         .background(AppColors.primary)
                         .clipShape(Circle())
-
+                    
                 } else {
-
+                    
                     Image(systemName: "chevron.right")
                         .font(AppFont.inter(24, weight: .semibold))
                         .foregroundStyle(AppColors.primary)
@@ -75,9 +75,9 @@ struct MantraRowView: View {
         }
         .buttonStyle(.plain)
         .contextMenu {
-
+            
             if mantra.isCustom {
-
+                
                 Button(role: .destructive) {
                     onDelete()
                 } label: {

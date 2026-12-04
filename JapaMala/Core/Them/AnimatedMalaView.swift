@@ -8,23 +8,23 @@
 import SwiftUI
 
 struct AnimatedMalaView: View {
-
+    
     // MARK: - Properties
-
+    
     @Environment(\.accessibilityReduceMotion)
     private var reduceMotion
-
+    
     private let beadCount = 18
     private let radius: CGFloat = 53
     private let beadSize: CGFloat = 14
-
+    
     private let beadColor = AppColors.primary
     private let guruColor = AppColors.accent
-
+    
     // MARK: - Body
-
+    
     var body: some View {
-
+        
         Group {
             if reduceMotion {
                 staticMala
@@ -34,31 +34,31 @@ struct AnimatedMalaView: View {
         }
         .accessibilityLabel("Animated Japa Mala")
     }
-
+    
     // MARK: - Animated Mala
-
+    
     private var animatedMala: some View {
-
+        
         TimelineView(.animation(minimumInterval: 0.7)) { timeline in
-
+            
             let activeBead = Int(
                 timeline.date.timeIntervalSinceReferenceDate / 0.7
             ) % beadCount
-
+            
             ZStack {
-
+                
                 // MARK: Mala Beads
-
+                
                 ForEach(0..<beadCount, id: \.self) { index in
-
+                    
                     let angle = (
                         Double(index) * 2 * .pi /
                         Double(beadCount)
                     ) - (.pi / 2)
-
+                    
                     let x = CGFloat(cos(angle)) * radius
                     let y = CGFloat(sin(angle)) * radius
-
+                    
                     Circle()
                         .fill(beadColor)
                         .frame(
@@ -95,9 +95,9 @@ struct AnimatedMalaView: View {
                             value: activeBead
                         )
                 }
-
+                
                 // MARK: Guru Bead
-
+                
                 Circle()
                     .fill(guruColor)
                     .frame(width: 21, height: 21)
@@ -117,18 +117,18 @@ struct AnimatedMalaView: View {
             .frame(width: 120, height: 125)
         }
     }
-
+    
     // MARK: - Static Mala (Reduce Motion Enabled)
-
+    
     private var staticMala: some View {
-
+        
         ZStack {
-
+            
             ForEach(0..<beadCount, id: \.self) { index in
-
+                
                 let angle =
-                    Double(index) * 2 * .pi / Double(beadCount) - .pi / 2
-
+                Double(index) * 2 * .pi / Double(beadCount) - .pi / 2
+                
                 Circle()
                     .fill(beadColor)
                     .frame(width: beadSize, height: beadSize)
@@ -137,7 +137,7 @@ struct AnimatedMalaView: View {
                         y: CGFloat(sin(angle)) * radius
                     )
             }
-
+            
             Circle()
                 .fill(guruColor)
                 .frame(width: 21, height: 21)

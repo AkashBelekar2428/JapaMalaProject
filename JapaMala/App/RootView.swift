@@ -14,26 +14,26 @@ import SwiftUI
 //@State: Stores selected tab
 
 struct RootView: View {
-
+    
     @State private var selectedTab: AppTab = .home
     @State private var showSettings = false
-
+    
     // Shared mantra selection between screens.
     @State private var mantraToChant: String?
-
+    
     var body: some View {
-
+        
         ZStack {
-
+            
             AppColors.background
                 .ignoresSafeArea()
-
+            
             Group {
-
+                
                 switch selectedTab {
-
+                    
                 case .home:
-
+                    
                     HomeView(
                         onBeginPractice: {
                             navigateToTab(.chant)
@@ -43,30 +43,30 @@ struct RootView: View {
                         },
                         dailyMantraToChant: $mantraToChant
                     )
-
+                    
                 case .chant:
-
+                    
                     ChantView(
                         incomingMantra: $mantraToChant
                     )
-
+                    
                 case .mantras:
-
+                    
                     MantraView { mantra in
-
+                        
                         mantraToChant = mantra
                         navigateToTab(.chant)
                     }
-
+                    
                 case .history:
-
+                    
                     HistoryView()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-
+            
             CustomTabBar(selectedTab: $selectedTab)
         }
         .sheet(isPresented: $showSettings) {
@@ -74,9 +74,9 @@ struct RootView: View {
         }
         .preferredColorScheme(.light)
     }
-
+    
     private func navigateToTab(_ tab: AppTab) {
-
+        
         withAnimation(
             .spring(
                 response: 0.45,

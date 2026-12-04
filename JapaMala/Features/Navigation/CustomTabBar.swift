@@ -75,7 +75,7 @@ struct CustomTabBar: View {
                     .malaGlass(
                         in: RoundedRectangle(cornerRadius: 24)
                     )
-            
+                    
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(tab.title)

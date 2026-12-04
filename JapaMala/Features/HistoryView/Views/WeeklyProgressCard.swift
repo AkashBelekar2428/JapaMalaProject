@@ -8,11 +8,11 @@
 import SwiftUI
 
 struct WeeklyProgressCard: View {
-
+    
     let viewModel: HistoryViewModel
-
+    
     private let chartHeight: CGFloat = 110
-
+    
     var body: some View {
         
         VStack(alignment: .leading, spacing: 24) {
@@ -71,11 +71,11 @@ struct WeeklyProgressCard: View {
                 
                 
                 HStack(alignment: .bottom, spacing: 10) {
-
+                    
                     ForEach(viewModel.weekDates, id: \.self) { date in
-
+                        
                         let count = viewModel.dailyChantCount(on: date)
-
+                        
                         WeeklyChartDay(
                             date: date,
                             count: count,
@@ -87,7 +87,7 @@ struct WeeklyProgressCard: View {
                     }
                 }
                 .frame(height: chartHeight + 45)
-
+                
                 
                 // MARK: Empty State
                 
